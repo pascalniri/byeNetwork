@@ -1,17 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
 import { FiArrowRight, FiCalendar, FiUser, FiTag, FiX } from "react-icons/fi";
 import PageHero from "@/components/layout/PageHero";
 
 type Post = {
+  /** Used as the URL hash (/news-and-blog#slug) so other pages can link straight to the story. */
+  slug?: string;
   title: string;
   excerpt: string;
   date: string;
   readTime: string;
   featured?: boolean;
   fullStory?: string;
+  image?: string;
+  imageAlt?: string;
+  author?: string;
+  authorRole?: string;
 };
 
 type Section = {
@@ -36,7 +43,8 @@ const byenVoicesSections: Section[] = [
           "Maya Evans sits down with National Executive Director Jay'Shun Mathews to discuss the driving vision for BYEN's upcoming program year, leadership philosophy, and the exciting announcement of James Brazzell as Co-Founder...",
         date: "August 2025",
         readTime: "12 min read",
-        featured: true,
+        author: "Maya Evans",
+        authorRole: "National Communications Manager",
         fullStory: `Ever wonder what it takes to build a nationwide network of over 200 young Black leaders? Well, this is your chance to find out. We're pulling back the curtain to give you an exclusive look into the minds behind the Black Youth Empowerment Network (BYEN), a collective dedicated to empowering a community that's too often made to feel invisible.
 
 This inaugural article from BYEN Voices features our one-and-only National Executive Director & Co-Founder of BYEN, Jay'Shun Mathews. Get ready for a deep dive into the vision for the upcoming 2025-2026 program year. With so much anticipation surrounding the work we're doing, we're all more than eager to hear what our founders have in store.
@@ -99,11 +107,88 @@ This interview is more than just a conversation; it's a journey through the lead
     icon: <FiUser className="w-5 h-5" />,
     posts: [
       {
-        title: "Member Spotlights Coming Soon",
-        excerpt: "Stay tuned for inspiring stories from our BYEN members...",
-        date: "Coming Soon",
+        slug: "byen-uga-presidents",
+        title: "BYEN UGA Presidents Reflect on Service, Legacy, and Greek Life",
+        excerpt:
+          "Founding president Kiersten Johnson and current president Zion Wright, both Fall 2026 initiates into historically Black Greek-letter organizations, reflect on service, belonging, and carrying a legacy forward...",
+        date: "November 2026",
         readTime: "5 min read",
-        featured: false,
+        featured: true,
+        image: "/byen-uga-presidents.jpg",
+        imageAlt: "Zion Wright and Kiersten Johnson at their Fall 2026 Greek-letter initiations",
+        author: "BYEN Voices",
+        authorRole: "Black Youth Empowerment Network, Inc.",
+        fullStory: `Two leaders who have helped shape the Black Youth Empowerment Network's chapter at the University of Georgia are celebrating their initiation into historically Black Greek-letter organizations. Kiersten Johnson, BYEN UGA's founding president, was initiated into the Zeta Psi Chapter of Delta Sigma Theta Sorority, Inc., while current chapter president Zion Wright was initiated into the Zeta Iota Chapter of Kappa Alpha Psi Fraternity, Inc. Both are Fall 2026 initiates.
+
+Johnson joined BYEN as an at-large member through its Spring 2025 cohort, while Wright joined as a chapter member through its Fall 2025 cohort. Their experiences have included national leadership opportunities, advocacy programming, and helping establish and lead BYEN's community at UGA.
+
+BYEN Voices spoke with both about service, belonging, and the responsibility of contributing to a legacy. Their reflections offer a personal look at the values they carry into the communities they serve.
+
+**Kiersten Johnson on Service as a Lifelong Commitment**
+
+Johnson's introduction to BYEN grew out of her close friendship with founder Jay'Shun Mathews. She joined the network as an at-large member through its Spring 2025 cohort. That year, she participated in the Riley's Way Fellowship as a BYEN representative, traveling to Nashville, Tennessee, in February and New York City in June.
+
+After spending time in New York City that summer, Johnson went on to charter BYEN's University of Georgia chapter that fall. She served as its founding president during the 2025–2026 academic year, helping establish a campus community that would continue under future chapter presidents.
+
+For Johnson, founding BYEN UGA began with a willingness to respond to a need. That experience continues to inform her understanding of what it means to serve.
+
+"Founding [BYEN UGA] taught me that service begins with recognizing a need and having the courage to do something about it," she said.
+
+Her initiation into Delta Sigma Theta's Zeta Psi Chapter in Fall 2026 has deepened that commitment.
+
+"Becoming a member of Delta Sigma Theta has deepened that understanding, reminding me that service is not simply an act, but a lifelong commitment to a purpose greater than oneself."
+
+Asked what she hopes others experience through her leadership, Johnson emphasized belonging and the confidence to recognize their own potential.
+
+"I hope people experience a sense of belonging, purpose, and empowerment through my leadership," she said.
+
+That intention applies both to the communities she helps establish and those she enters as a new member.
+
+"Whether I am building a community or joining one, I want my presence to inspire people to recognize their own potential."
+
+Her definition of legacy centers on the difference a person makes in others' lives.
+
+"To me, legacy is not measured by how many people remember your name, but by how many people are better because you were there."
+
+**Zion Wright on Responsibility and Carrying a Legacy Forward**
+
+Wright was welcomed into BYEN as a chapter member through its Fall 2025 cohort, joining as a chartering member of the University of Georgia chapter. He first served as editor-in-chief of BYEN's newsletter, The Black Wire.
+
+He was later selected to join BYEN's delegation to the ACLU National Advocacy Institute in New York City in January 2026. His chapter subsequently elected him president for the 2026–2027 academic year, carrying forward the work Johnson helped begin.
+
+For Wright, showing up for a community carries responsibilities that extend beyond a title or organizational affiliation.
+
+"To me, showing up for your community means understanding that your presence should extend beyond the positions you hold or the organizations you represent," he said.
+
+That responsibility includes paying attention to people whose needs and perspectives may receive less recognition.
+
+"It means recognizing that you have a responsibility to the people around you, especially those who may not always have the resources, opportunities, or platforms to advocate for themselves."
+
+Wright, a Fall 2026 initiate of Kappa Alpha Psi's Zeta Iota Chapter, described how his experiences in both organizations have informed that responsibility.
+
+"Through BYEN, I have come to understand the importance of creating spaces where young Black leaders feel empowered to pursue excellence and become changemakers," Wright said.
+
+"Similarly, joining Kappa Alpha Psi has reinforced the importance of service, achievement, and accountability to something greater than yourself."
+
+Wright also emphasized the importance of using his opportunities to support those who follow him.
+
+"I think showing up is ultimately about being intentional with what you have been given and making sure that the people coming behind you have opportunities to go even further."
+
+Becoming part of Kappa Alpha Psi has prompted him to reflect on the work of previous generations and his own contribution to an enduring institution.
+
+"I think joining Kappa Alpha Psi has given me a deeper appreciation for what it means to become part of a legacy that existed long before me," he said.
+
+"There is a responsibility that comes with joining an organization with more than a century of history, knowing that you are now a part of something that generations of men have worked to build and uphold."
+
+For Wright, honoring that history leaves room for individual purpose.
+
+"It has taught me that carrying a legacy forward isn't necessarily about replicating what those before you have done, but understanding the foundation they laid and finding ways to contribute something of your own."
+
+That perspective extends to his leadership at BYEN UGA and the communities he serves.
+
+"I think the same applies to the communities I serve through BYEN and beyond," he said. "I want to honor the people and organizations that have helped shape me while also being intentional about the impact I leave behind."
+
+*BYEN congratulates Kiersten Johnson and Zion Wright on their Fall 2026 initiations into the Zeta Psi Chapter of Delta Sigma Theta Sorority, Inc., and the Zeta Iota Chapter of Kappa Alpha Psi Fraternity, Inc., respectively, and recognizes their contributions as the founding and current presidents of its University of Georgia chapter.*`,
       },
     ],
   },
@@ -171,6 +256,24 @@ export default function NewsAndBlog() {
   const [selectedStory, setSelectedStory] = useState<(typeof allPosts)[number] | null>(null);
   const [activeCategory, setActiveCategory] = useState("all");
 
+  // Open the story named in the URL hash (e.g. /news-and-blog#byen-uga-presidents).
+  useEffect(() => {
+    const slug = window.location.hash.slice(1);
+    const post = slug && allPosts.find((p) => p.slug === slug && p.fullStory);
+    if (post) setSelectedStory(post);
+  }, []);
+
+  const openStory = (post: (typeof allPosts)[number]) => {
+    if (!post.fullStory) return;
+    setSelectedStory(post);
+    if (post.slug) window.history.replaceState(null, "", `#${post.slug}`);
+  };
+
+  const closeStory = () => {
+    setSelectedStory(null);
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+  };
+
   const featuredPost = allPosts.find((p) => p.featured) || allPosts[0];
   const otherPosts = allPosts.filter((p) => p !== featuredPost);
   const displayedPosts =
@@ -196,19 +299,32 @@ export default function NewsAndBlog() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             className="notch-lg bg-brand-brown/10 p-0.5 shadow-lg hover:shadow-xl transition-shadow cursor-pointer"
-            onClick={() => featuredPost.fullStory && setSelectedStory(featuredPost)}
+            onClick={() => openStory(featuredPost)}
           >
             <div className="notch-lg-inner bg-white overflow-hidden flex flex-col lg:flex-row">
-              <div className="lg:w-1/2 bg-brand-brown flex items-center justify-center p-12 lg:p-20 min-h-[280px] relative overflow-hidden">
-                <img
-                  src="/branding/SVG/Pattern_Cream.svg"
-                  alt=""
-                  className="absolute inset-0 w-full h-full object-cover opacity-10"
-                />
-                <div className="notch-md relative w-20 h-20 bg-brand-green flex items-center justify-center shadow-md">
-                  <FiCalendar className="w-9 h-9 text-brand-brown" />
+              {featuredPost.image ? (
+                <div className="lg:w-1/2 bg-brand-brown relative aspect-video">
+                  <Image
+                    src={featuredPost.image}
+                    alt={featuredPost.imageAlt ?? ""}
+                    fill
+                    priority
+                    sizes="(min-width: 1024px) 576px, 100vw"
+                    className="object-contain"
+                  />
                 </div>
-              </div>
+              ) : (
+                <div className="lg:w-1/2 bg-brand-brown flex items-center justify-center p-12 lg:p-20 min-h-[280px] relative overflow-hidden">
+                  <img
+                    src="/branding/SVG/Pattern_Cream.svg"
+                    alt=""
+                    className="absolute inset-0 w-full h-full object-cover opacity-10"
+                  />
+                  <div className="notch-md relative w-20 h-20 bg-brand-green flex items-center justify-center shadow-md">
+                    <FiCalendar className="w-9 h-9 text-brand-brown" />
+                  </div>
+                </div>
+              )}
               <div className="lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center">
                 <div className="flex items-center gap-3 mb-4">
                   <span className="notch-sm bg-brand-green/20 text-brand-brown px-3 py-1 text-xs font-bold uppercase tracking-wide">
@@ -229,7 +345,7 @@ export default function NewsAndBlog() {
                       <FiUser className="w-5 h-5 text-brand-brown/60" />
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-brand-brown">Maya Evans</p>
+                      <p className="text-sm font-bold text-brand-brown">{featuredPost.author ?? "BYEN Team"}</p>
                       <p className="text-xs text-brand-brown/60">{featuredPost.readTime}</p>
                     </div>
                   </div>
@@ -289,15 +405,27 @@ export default function NewsAndBlog() {
                   className={`notch-md bg-brand-brown/10 p-0.5 shadow-sm ${
                     post.fullStory ? "hover:shadow-lg cursor-pointer transition-shadow" : ""
                   }`}
-                  onClick={() => post.fullStory && setSelectedStory(post)}
+                  onClick={() => openStory(post)}
                 >
                   <div className="notch-md-inner bg-white overflow-hidden flex flex-col h-full">
-                    <div className="h-40 bg-brand-cream flex items-center justify-center border-b border-brand-brown/10">
-                      <div className="text-center text-brand-brown/30">
-                        <FiUser className="w-10 h-10 mx-auto mb-2 opacity-60" />
-                        <span className="text-xs font-medium">Coming Soon</span>
+                    {post.image ? (
+                      <div className="h-40 relative bg-brand-brown border-b border-brand-brown/10">
+                        <Image
+                          src={post.image}
+                          alt={post.imageAlt ?? ""}
+                          fill
+                          sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
+                          className="object-cover"
+                        />
                       </div>
-                    </div>
+                    ) : (
+                      <div className="h-40 bg-brand-cream flex items-center justify-center border-b border-brand-brown/10">
+                        <div className="text-center text-brand-brown/30">
+                          <FiUser className="w-10 h-10 mx-auto mb-2 opacity-60" />
+                          <span className="text-xs font-medium">{post.fullStory ? post.categoryTitle : "Coming Soon"}</span>
+                        </div>
+                      </div>
+                    )}
                     <div className="p-6 flex flex-col flex-grow">
                       <span className="text-xs font-bold text-brand-chili uppercase tracking-wider mb-3">
                         {post.categoryTitle}
@@ -335,7 +463,7 @@ export default function NewsAndBlog() {
             <div className="sticky top-0 bg-white/95 backdrop-blur-md border-b border-brand-brown/10 p-4 flex justify-between items-center z-50">
               <div className="text-brand-chili font-bold uppercase tracking-widest text-xs">BYEN Voices</div>
               <button
-                onClick={() => setSelectedStory(null)}
+                onClick={closeStory}
                 className="notch-sm flex items-center gap-2 text-brand-brown/70 hover:text-brand-brown bg-brand-cream hover:bg-brand-cream/70 px-4 py-2 text-xs font-medium transition-colors"
               >
                 <FiX className="w-4 h-4" />
@@ -355,9 +483,9 @@ export default function NewsAndBlog() {
                   </div>
                   <div className="text-left">
                     <p className="font-bold text-brand-brown text-sm">
-                      Written by {selectedStory.featured ? "Maya Evans" : "BYEN Team"}
+                      Written by {selectedStory.author ?? "BYEN Team"}
                     </p>
-                    <p className="text-xs">National Communications Manager</p>
+                    {selectedStory.authorRole && <p className="text-xs">{selectedStory.authorRole}</p>}
                   </div>
                 </div>
                 <div className="hidden md:block w-px h-8 bg-brand-brown/20"></div>
@@ -370,6 +498,20 @@ export default function NewsAndBlog() {
                 </div>
               </div>
             </div>
+
+            {selectedStory.image && (
+              <div className="px-6 md:px-12 mb-10">
+                <div className="notch-md relative aspect-video overflow-hidden bg-brand-brown">
+                  <Image
+                    src={selectedStory.image}
+                    alt={selectedStory.imageAlt ?? ""}
+                    fill
+                    sizes="(min-width: 768px) 672px, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+            )}
 
             <div className="px-6 md:px-12 max-w-none text-brand-brown/80 flex-grow text-sm leading-relaxed">
               {selectedStory.fullStory &&
