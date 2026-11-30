@@ -9,6 +9,10 @@ export interface Leader {
   empowermentQuote: string;
   achievements: string[];
   education: string;
+  /** Optional; shown in the profile's info panel when set. */
+  location?: string;
+  /** Optional professional/organization website; shown as a globe icon beside the socials. */
+  website?: string;
   socialMedia: {
     ig: string;
     x: string;

@@ -7,7 +7,7 @@ import { BsArrowLeft, BsX, BsFacebook, BsTwitterX } from "react-icons/bs";
 import { RiInstagramFill } from "react-icons/ri";
 import { FaLinkedin, FaQuoteLeft } from "react-icons/fa";
 import { MdMarkEmailUnread } from "react-icons/md";
-import { FiArrowRight } from "react-icons/fi";
+import { FiArrowRight, FiGlobe } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Leader } from "@/types/leader";
 import { useRouter } from "next/navigation";
@@ -79,6 +79,11 @@ export default function LeaderDetailView({ leader }: { leader: Leader | null }) 
             {isRealSocialLink(leader.socialMedia.linkedIn) && (
               <a href={leader.socialMedia.linkedIn} target="_blank" rel="noopener noreferrer" className="notch-sm bg-white/10 hover:bg-brand-chili p-2.5 transition-colors">
                 <FaLinkedin size={16} />
+              </a>
+            )}
+            {leader.website && (
+              <a href={leader.website} target="_blank" rel="noopener noreferrer" aria-label="Website" className="notch-sm bg-white/10 hover:bg-brand-chili p-2.5 transition-colors">
+                <FiGlobe size={16} />
               </a>
             )}
             {isRealSocialLink(leader.socialMedia.facebook) && (
@@ -175,7 +180,9 @@ export default function LeaderDetailView({ leader }: { leader: Leader | null }) 
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="notch-lg bg-brand-cream p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12"
+            className={`notch-lg bg-brand-cream p-6 sm:p-8 grid grid-cols-1 gap-6 mb-12 ${
+              leader.location ? "sm:grid-cols-2" : "sm:grid-cols-3"
+            }`}
           >
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-widest text-brand-brown/50 mb-1">Role</h3>
@@ -189,6 +196,12 @@ export default function LeaderDetailView({ leader }: { leader: Leader | null }) 
               <h3 className="text-xs font-semibold uppercase tracking-widest text-brand-brown/50 mb-1">Education</h3>
               <p className="text-sm font-semibold text-brand-brown">{leader.education}</p>
             </div>
+            {leader.location && (
+              <div>
+                <h3 className="text-xs font-semibold uppercase tracking-widest text-brand-brown/50 mb-1">Location</h3>
+                <p className="text-sm font-semibold text-brand-brown">{leader.location}</p>
+              </div>
+            )}
           </motion.div>
 
           <button

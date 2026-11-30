@@ -399,6 +399,34 @@ const leaders: Leader[] = [
     },
     gallery: ["/Daniel_Omachonu .jpeg"],
   },
+  {
+    id: "esosa-osa",
+    image: "/esosa-osa.jpg",
+    name: "Esosa Osa",
+    title: "Founder & CEO, Onyx Impact",
+    status: "trustee",
+    department: "Board Members",
+    longBio:
+      "Esosa Osa is the Founder and CEO of Onyx Impact, where she leads efforts to strengthen digital power, safety, and resilience within Black communities. Her work sits at the intersection of technology, public policy, philanthropy, and social impact, with a focus on combating digital harm, amplifying Black voices, and building healthier digital ecosystems.\n\nPrior to founding Onyx Impact, Esosa served as Deputy Executive Director of Fair Fight Action, where she led national efforts in voting policy reform, countering information influence campaigns, and protecting democracy. During her tenure, she led a campaign that eliminated more than $210 million in medical debt for over 108,000 individuals across the South.\n\nThrough Onyx Impact, Esosa has championed investments in Black media and initiatives that amplify the voices of young Black leaders. She also led the launch of Aisha, a digital assistant centered on Black communities, which surpassed 100,000 downloads within its first four months.\n\nA native of Ohio and a graduate of Duke University, Esosa previously worked at BlackRock and Morgan Stanley, developing expertise in finance, fiscal and monetary policy, and economic empowerment.\n\nAs a member of BYEN's Board of Directors, Esosa brings expertise in nonprofit leadership, strategic planning, public policy, technology and innovation, philanthropy, and civic engagement. She is committed to supporting BYEN's national growth, strengthening its organizational capacity, and equipping the next generation of Black leaders with the resources, platforms, and opportunities necessary to shape their communities and futures.",
+    empowermentQuote: "",
+    achievements: [
+      "Founder and CEO of Onyx Impact, advancing digital safety, innovation, and empowerment within Black communities",
+      "Led a campaign at Fair Fight that eliminated more than $210 million in medical debt for over 108,000 individuals across the South",
+      "Champion of investments totaling $500,000 in Black media and more than $200,000 in initiatives amplifying young Black voices in 2026",
+      "Launched Aisha, a digital assistant centered on Black communities, which surpassed 100,000 downloads within its first four months",
+    ],
+    education: "Duke University",
+    location: "Atlanta, Georgia",
+    website: "https://onyximpact.org",
+    socialMedia: {
+      ig: "N/A",
+      x: "N/A",
+      linkedIn: "https://www.linkedin.com/in/esosaosa/",
+      facebook: "N/A",
+      email: "N/A",
+    },
+    gallery: ["/esosa-osa.jpg"],
+  },
 ];
 
 export default leaders;
