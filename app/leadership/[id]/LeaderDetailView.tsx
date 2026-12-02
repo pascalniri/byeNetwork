@@ -181,7 +181,7 @@ export default function LeaderDetailView({ leader }: { leader: Leader | null }) 
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             className={`notch-lg bg-brand-cream p-6 sm:p-8 grid grid-cols-1 gap-6 mb-12 ${
-              leader.location ? "sm:grid-cols-2" : "sm:grid-cols-3"
+              leader.education && leader.location ? "sm:grid-cols-2" : "sm:grid-cols-3"
             }`}
           >
             <div>
@@ -192,10 +192,12 @@ export default function LeaderDetailView({ leader }: { leader: Leader | null }) 
               <h3 className="text-xs font-semibold uppercase tracking-widest text-brand-brown/50 mb-1">Department</h3>
               <p className="text-sm font-semibold text-brand-brown">{leader.department}</p>
             </div>
-            <div>
-              <h3 className="text-xs font-semibold uppercase tracking-widest text-brand-brown/50 mb-1">Education</h3>
-              <p className="text-sm font-semibold text-brand-brown">{leader.education}</p>
-            </div>
+            {leader.education && (
+              <div>
+                <h3 className="text-xs font-semibold uppercase tracking-widest text-brand-brown/50 mb-1">Education</h3>
+                <p className="text-sm font-semibold text-brand-brown">{leader.education}</p>
+              </div>
+            )}
             {leader.location && (
               <div>
                 <h3 className="text-xs font-semibold uppercase tracking-widest text-brand-brown/50 mb-1">Location</h3>

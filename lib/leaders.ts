@@ -427,6 +427,34 @@ const leaders: Leader[] = [
     },
     gallery: ["/esosa-osa.jpg"],
   },
+  {
+    id: "jiore-craig",
+    image: "/jiore-craig.jpg",
+    name: "Jiore Craig",
+    title: "President & Co-Founder, CU Society",
+    status: "trustee",
+    department: "Board Members",
+    longBio:
+      "Jiore Craig is the President and Co-Founder of CU Society and Chief Strategy Officer across CU Society and Civics Unplugged. Her work sits at the intersection of democracy, technology, strategic communications, and civic innovation, with a focus on addressing complex societal challenges.\n\nPrior to founding CU Society, Jiore spent more than a decade studying how social media and emerging technologies shape elections, public trust, and societal well-being. As a former Vice President at a global political consulting firm, she has advised presidential campaigns, elected officials, and civic organizations in more than a dozen countries. She has testified before the United States Congress on foreign and domestic disinformation and helped develop tools to identify and counter online threats.\n\nJiore serves as a Resident Senior Fellow at the Institute for Strategic Dialogue and is a member of Issue One's bipartisan Council for Responsible Social Media. She also serves as a Senior Advisor to Onyx Impact, an organization dedicated to advancing information integrity within Black communities.\n\nAs an Advisor to Archewell Philanthropies, founded by Prince Harry and Meghan, Jiore has led efforts to support emerging leaders in responsible technology and families whose children have experienced online harm.\n\nAs a member of BYEN's Board of Directors, Jiore brings extensive experience in nonprofit leadership, strategic planning, fundraising, philanthropy, civic engagement, and organizational development. Her expertise supports the organization's strategic direction, institutional growth, financial sustainability, and long-term impact.",
+    empowermentQuote: "",
+    achievements: [
+      "President and Co-Founder of CU Society and Chief Strategy Officer across CU Society and Civics Unplugged, advancing civic innovation and leadership development",
+      "Advised presidential campaigns, elected officials, and civic organizations in more than a dozen countries and testified before the United States Congress on foreign and domestic disinformation",
+      "Helped launch The Parents' Network, supporting families whose children have experienced online harm",
+      "Serves as a Resident Senior Fellow at the Institute for Strategic Dialogue, Senior Advisor to Onyx Impact, and member of Issue One's bipartisan Council for Responsible Social Media",
+    ],
+    education: "",
+    location: "New York City, New York",
+    website: "https://cusociety.com",
+    socialMedia: {
+      ig: "N/A",
+      x: "N/A",
+      linkedIn: "https://www.linkedin.com/in/jiore-craig/",
+      facebook: "N/A",
+      email: "N/A",
+    },
+    gallery: ["/jiore-craig.jpg"],
+  },
 ];
 
 export default leaders;
