@@ -4,7 +4,7 @@ import { FiArrowRight } from "react-icons/fi";
 import PageHero from "@/components/layout/PageHero";
 import leaders from "@/lib/leaders";
 
-const boardMembers = leaders.filter((leader) => leader.status === "trustee");
+const boardMembers = leaders.filter((leader) => leader.status === "trustee" || leader.onBoard);
 
 export default function BoardOfDirectors() {
   return (
@@ -31,7 +31,7 @@ export default function BoardOfDirectors() {
           {boardMembers.map((member) => (
             <div key={member.id} className="w-full sm:w-72 flex flex-col items-center text-center">
               <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full overflow-hidden border-4 border-brand-cream shadow-md">
-                <Image src={member.image} alt={member.name} fill sizes="208px" className="object-cover object-top" />
+                <Image src={member.cardImage ?? member.image} alt={member.name} fill sizes="208px" className="object-cover object-top" />
               </div>
               <h3 className="text-base sm:text-lg font-bold uppercase text-brand-brown mt-6">{member.name}</h3>
               <p className="text-sm text-brand-chili font-semibold mt-1 mb-4">{member.title}</p>
