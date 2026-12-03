@@ -9,6 +9,10 @@ export interface Leader {
   empowermentQuote: string;
   achievements: string[];
   education: string;
+  /** Also list this leader on the Board of Directors page (board members with status "trustee" are listed automatically). */
+  onBoard?: boolean;
+  /** Square headshot for the round board card, when `image` is a tall portrait. */
+  cardImage?: string;
   /** Optional; shown in the profile's info panel when set. */
   location?: string;
   /** Optional professional/organization website; shown as a globe icon beside the socials. */

@@ -19,6 +19,8 @@ const leaders: Leader[] = [
       "Organized Gun Violence Awareness Day at Morehouse College",
     ],
     education: "Morehouse College, Sociology",
+    onBoard: true,
+    cardImage: "/jayshun-mathews-headshot.jpg",
     socialMedia: {
       ig: "https://www.instagram.com/j4yshun/",
       x: "None",
