@@ -31,85 +31,31 @@ const leaders: Leader[] = [
     gallery: ["/Shun.jpg", "/images/image3.jpg"],
   },
   {
-    id: "james-brazzell",
-    image: "/james.jpg",
-    name: "James Brazzell",
-    title: "Deputy Executive Director of Operations",
+    id: "shane-roach",
+    image: "/shane-roach.jpg",
+    name: "Shane Roach",
+    title: "Executive Deputy Director",
     status: "director",
     department: "Executive Leadership",
     longBio:
-      "James Brazzell is a sophomore at Morehouse College majoring in Business Administration. As Deputy Executive Director of BYEN, he is dedicated to empowering youth through leadership and service, and is committed to building strong communities and expanding opportunities for young Black leaders.",
-    empowermentQuote: "",
-    achievements: [
-      "Expanded BYEN Nationally: Helped grow the Black Youth Empowerment Network from a concept into a national nonprofit that now engages over 300 students across the country",
-      "Built Partnerships: As the Director of Partnerships & External Affairs for BYEN, established meaningful collaborations with organizations and professionals to provide mentorship and opportunities for Black youth",
-      "Real-World Business Experience: Works alongside his father at ABG Construction Consulting, gaining hands-on experience in project management, operations, and client relations",
-    ],
-    education: "Morehouse College, Sophomore, Business Administration",
-    socialMedia: {
-      ig: "https://www.instagram.com/jamessbrazzelll/",
-      x: "..",
-      linkedIn: "https://www.linkedin.com/in/james-brazzell-973b69323/",
-      facebook: "https://www.facebook.com/profile.php?id=100086747806240",
-      email: "blackyouthempowermentnetwork@gmail.com",
-    },
-    gallery: ["/james.jpg", "/IMG_7588 - Black Youth Empowerment Network.jpeg"],
-  },
-  {
-    id: "khalil-jackson",
-    image: "/DSC00276 - Khalil Jackson.jpeg",
-    name: "Khalil Jackson",
-    title: "Deputy Executive Director of Strategic Initiatives",
-    status: "director",
-    department: "Executive Leadership",
-    longBio:
-      "Khalil Jackson is a first-year graduate student at Emory University, having graduated from Clark Atlanta University in 2025 with a degree in Political Science. As Director of Strategic Initiatives and Policy for BYEN, he brings extensive experience in public policy, community development, and leadership.",
-    empowermentQuote: "",
-    achievements: [
-      "Assistant District Director for the Georgia District of Alpha Phi Alpha Fraternity, Inc.",
-      "Karen Askew Fellow at the Partnership for Southern Equity",
-      "Chief of Staff at the Georgia House of Representatives",
-      "Princeton University Fellow at the Public Policy International Affairs Junior Summer Institute",
-      "Community Development Researcher at Local Initiatives Support Corporation Atlanta",
-    ],
-    education:
-      "Clark Atlanta University ('25), Emory University - First year graduate student, Political Science",
-    socialMedia: {
-      ig: "https://www.instagram.com/jackson.khalil?igsh=MWh5dmczZWoybzkwcA%3D%3D&utm_source=qr",
-      x: "N/A",
-      linkedIn:
-        "https://www.linkedin.com/in/khalil-jackson-248881225?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app",
-      facebook: "N/A",
-      email: "khaliljack36@gmail.com",
-    },
-    gallery: [
-      "/IMG_8811 - Khalil Jackson.jpeg",
-      "/DSC00276 - Khalil Jackson.jpeg",
-      "/DSC06653 - Khalil Jackson.jpeg",
-    ],
-  },
-  {
-    id: "isac-banks-smith",
-    image: "/isac-banks-smith.jpeg",
-    name: "Isac Banks-Smith",
-    title: "National Director of Finance & Development",
-    status: "director",
-    department: "Finance & Development",
-    longBio:
-      "Isaac Banks-Smith is a student at Emory University's Goizueta Business School pursuing a Bachelor of Business Administration with concentration in Organizational Management alongside a Master of Professional Accounting. Isaac is also an incoming tax consulting intern at Deloitte LLP. With a 3.87 GPA and a passion for ethical leadership, Isaac combines academic excellence with community service and mentorship to advance opportunities for underrepresented voices in business.",
+      "Shane Roach is a Junior at Georgia State University majoring in Finance. As Executive Deputy Director, he supports BYEN's executive leadership and organizational strategy, drawing on his experience in corporate finance, athletics leadership, and entrepreneurship.",
     empowermentQuote:
-      "Empowering Black youth means creating the space, access, and belief necessary for them to see themselves as limitless. It's not just about providing resources. It's about reshaping narratives, dismantling barriers, and showing young Black men and women that leadership, innovation, and excellence already exist within them. Empowerment is when mentorship, education, and representation intersect to turn potential into purpose. For me, it's a lifelong commitment to lifting as I climb and building bridges of opportunity so that the next generation doesn't have to cross the same waters alone.",
-    achievements: [],
-    education: "Emory University's Goizueta Business School",
+      "Empowering Black youth to me is working toward a greater cause than just yourself. It means pushing yourself in every facet of life and looking to your left and right and pushing those around you as well. I want to give the youth hope for their future, and cultivate an environment that promotes the discomfort necessary for growth. It is my biggest hope that the Black youth can begin to lean on each other to take hold of their futures. I want to be a part of this culture shift for my community. It starts with us. It starts now.",
+    achievements: [
+      "Former Soccer Captain at Virginia State University",
+      "Financial Analyst Intern & Co-Op at Lockheed Martin",
+      "Spring 2026 Initiate of the Alpha Phi Chapter of Kappa Alpha Psi Fraternity, Inc.",
+      "Former co-founder of a student-led digital marketing agency",
+    ],
+    education: "Georgia State University, Junior, Finance",
     socialMedia: {
-      ig: "https://www.instagram.com/smitty_wrldwide?igsh=eHJiMWYxb2F1YWFw",
+      ig: "https://www.instagram.com/shanerroach/",
       x: "N/A",
-      linkedIn:
-        "https://www.linkedin.com/in/isaac-banks-smith?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app",
+      linkedIn: "https://www.linkedin.com/in/shane-roach-55961318b",
       facebook: "N/A",
-      email: "isaac@wearebyen.org",
+      email: "shane@wearebyen.org",
     },
-    gallery: ["/isac-banks-smith.jpeg"],
+    gallery: ["/shane-roach.jpg"],
   },
   {
     id: "jibri-wright",
@@ -213,6 +159,7 @@ const leaders: Leader[] = [
       "Brand & Operations Intern under BlackStone Launchpad and DivInc.",
     ],
     education: "Morehouse College, Sophomore, Business Admin",
+    cardImage: "/IMG_2875 - Alex Chambers.jpeg",
     socialMedia: {
       ig: "https://www.instagram.com/imweak.alex?igsh=dWQ3Y29ndmhzYXhw&utm_source=qr",
       x: "N/A",
@@ -243,6 +190,7 @@ const leaders: Leader[] = [
       "Michael L. Lomax Scholar, Morehouse College – Selected for a prestigious leadership scholarship recognizing academic achievement, service, and leadership potential.",
     ],
     education: "Morehouse College, Sophomore, Political Science",
+    cardImage: "/ivan-walker-headshot.jpg",
     socialMedia: {
       ig: "https://www.instagram.com/ivanxgeez?igsh=MTl2dm16azdkb3Y5Yw%3D%3D&utm_source=qr",
       x: "N/A",
@@ -277,6 +225,7 @@ const leaders: Leader[] = [
       "National Human Resource Management Champion",
     ],
     education: "Hampton University, Freshman, Political Science & International Relations",
+    cardImage: "/tyler-gunter-headshot.jpg",
     socialMedia: {
       ig: "https://www.instagram.com/tylergunterofficial?igsh=OWtnbjhzc3R6Z3cw&utm_source=qr",
       x: "N/A",

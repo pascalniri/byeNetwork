@@ -11,7 +11,7 @@ export interface Leader {
   education: string;
   /** Also list this leader on the Board of Directors page (board members with status "trustee" are listed automatically). */
   onBoard?: boolean;
-  /** Square headshot for the round board card, when `image` is a tall portrait. */
+  /** Headshot for the round profile card (board and leadership pages), when `image` is a portrait or event shot that crops poorly. */
   cardImage?: string;
   /** Optional; shown in the profile's info panel when set. */
   location?: string;

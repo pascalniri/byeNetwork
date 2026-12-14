@@ -1,25 +1,9 @@
-"use client";
-
-import Image from "next/image";
-import { useMemo, useState } from "react";
 import Link from "next/link";
-import { BsFacebook, BsTwitterX } from "react-icons/bs";
-import { RiInstagramFill } from "react-icons/ri";
-import { MdMarkEmailUnread } from "react-icons/md";
-import { FaLinkedin, FaQuoteLeft } from "react-icons/fa";
-import { FiArrowRight } from "react-icons/fi";
-import { motion, AnimatePresence, type Variants } from "framer-motion";
 import leaders from "@/lib/leaders";
 import { departments } from "@/lib/departments";
-import { isRealSocialLink } from "@/lib/social";
 import type { Leader } from "@/types/leader";
 import PageHero from "@/components/layout/PageHero";
-
-const spotlightVariants: Variants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.45 } },
-  exit: { opacity: 0, y: -16, transition: { duration: 0.25 } },
-};
+import MemberCard from "@/components/leadership/MemberCard";
 
 function getTeamForDept(leaders: Leader[], deptId: string): Leader[] {
   if (deptId === "executive") {
@@ -37,10 +21,7 @@ function getTeamForDept(leaders: Leader[], deptId: string): Leader[] {
 }
 
 export default function LeadershipDirectory({ activeRole }: { activeRole: string }) {
-  const [activeLeaderId, setActiveLeaderId] = useState<string | null>(null);
-
-  const currentTeam = useMemo(() => getTeamForDept(leaders, activeRole), [leaders, activeRole]);
-  const spotlight = currentTeam.find((l) => l.id === activeLeaderId) ?? currentTeam[0] ?? null;
+  const currentTeam = getTeamForDept(leaders, activeRole);
   const activeDept = departments.find((d) => d.id === activeRole)!;
 
   return (
@@ -52,160 +33,50 @@ export default function LeadershipDirectory({ activeRole }: { activeRole: string
         accent="ocean"
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-        <div className="grid lg:grid-cols-[260px_1fr] gap-8 items-start">
-          {/* Department rail */}
-          <div className="min-w-0 lg:sticky lg:top-28">
-            <div className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 -mx-4 px-4 lg:mx-0 lg:px-0">
-              {departments.map((dept) => (
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        {/* Department tabs: one scrollable row on phones, wrapping centered row from tablet up */}
+        <nav aria-label="Departments" className="mb-14">
+          <div className="flex sm:flex-wrap sm:justify-center gap-2 overflow-x-auto sm:overflow-visible pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0">
+            {departments.map((dept) => {
+              const isActive = activeRole === dept.id;
+              return (
                 <Link
                   key={dept.id}
                   href={`/leadership/department/${dept.id}`}
                   scroll={false}
-                  className={`flex-shrink-0 flex items-center gap-3 notch-md px-4 py-3 text-left text-xs font-bold uppercase tracking-wide transition-colors duration-200 whitespace-nowrap lg:whitespace-normal ${
-                    activeRole === dept.id
+                  aria-current={isActive ? "page" : undefined}
+                  className={`flex-shrink-0 inline-flex items-center gap-2 notch-sm px-3.5 py-2 text-[11px] font-bold uppercase tracking-wide whitespace-nowrap transition-colors duration-200 ${
+                    isActive
                       ? "bg-brand-brown text-white shadow-md"
                       : "bg-white text-brand-brown/60 border border-brand-brown/10 hover:border-brand-brown/30 hover:text-brand-brown"
                   }`}
                 >
-                  <span className={activeRole === dept.id ? "text-brand-lime" : "text-brand-chili"}>{dept.icon}</span>
-                  <span>{dept.name}</span>
+                  <span className={isActive ? "text-brand-lime" : "text-brand-chili"}>{dept.icon}</span>
+                  {dept.name}
                 </Link>
-              ))}
-            </div>
+              );
+            })}
           </div>
+        </nav>
 
-          {/* Spotlight + roster */}
-          <div className="min-w-0">
-            <AnimatePresence mode="wait">
-              <motion.p
-                key={activeRole + "-desc"}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.3 }}
-                className="text-sm text-brand-brown/70 mb-8 max-w-2xl"
-              >
-                {activeDept.description}
-              </motion.p>
-            </AnimatePresence>
-
-            {spotlight ? (
-              <>
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={spotlight.id}
-                    variants={spotlightVariants}
-                    initial="hidden"
-                    animate="visible"
-                    exit="exit"
-                    className="notch-lg bg-brand-brown/10 p-0.5 shadow-xl"
-                  >
-                    <div className="notch-lg-inner bg-white overflow-hidden grid md:grid-cols-2">
-                      <div className="relative h-[280px] md:h-full min-h-[320px] overflow-hidden">
-                        <Image
-                          src={spotlight.image}
-                          alt={spotlight.name}
-                          fill
-                          sizes="(min-width: 768px) 50vw, 100vw"
-                          className="object-cover"
-                          style={{ filter: "grayscale(0.3) contrast(1.05)" }}
-                        />
-                        <div className="absolute inset-0 bg-brand-brown mix-blend-multiply opacity-20" />
-                        <span className="notch-sm absolute bottom-4 left-4 bg-brand-lime text-brand-brown text-xs font-bold uppercase tracking-wide px-3 py-1">
-                          {spotlight.status === "director" ? "National Team Member" : "Support Team"}
-                        </span>
-                      </div>
-
-                      <div className="p-6 sm:p-8 flex flex-col">
-                        <h3 className="text-xl sm:text-2xl font-bold uppercase text-brand-brown">{spotlight.name}</h3>
-                        <p className="text-sm text-brand-chili font-semibold mt-1 mb-4">{spotlight.title}</p>
-
-                        <p className="text-sm text-brand-brown/70 leading-relaxed line-clamp-5">{spotlight.longBio}</p>
-
-                        {spotlight.empowermentQuote && (
-                          <div className="mt-5 notch-md bg-brand-cream p-4 relative">
-                            <FaQuoteLeft className="text-brand-chili/30 text-xl mb-1" />
-                            <p className="text-sm italic text-brand-brown/80 line-clamp-3">
-                              {spotlight.empowermentQuote}
-                            </p>
-                          </div>
-                        )}
-
-                        <div className="mt-auto pt-6 flex items-center justify-between flex-wrap gap-4">
-                          <div className="flex space-x-3">
-                            {isRealSocialLink(spotlight.socialMedia.ig) && (
-                              <a href={spotlight.socialMedia.ig} target="_blank" rel="noopener noreferrer" className="text-brand-brown/50 hover:text-brand-chili transition-colors">
-                                <RiInstagramFill size={20} />
-                              </a>
-                            )}
-                            {isRealSocialLink(spotlight.socialMedia.x) && (
-                              <a href={spotlight.socialMedia.x} target="_blank" rel="noopener noreferrer" className="text-brand-brown/50 hover:text-brand-chili transition-colors">
-                                <BsTwitterX size={18} />
-                              </a>
-                            )}
-                            {isRealSocialLink(spotlight.socialMedia.linkedIn) && (
-                              <a href={spotlight.socialMedia.linkedIn} target="_blank" rel="noopener noreferrer" className="text-brand-brown/50 hover:text-brand-chili transition-colors">
-                                <FaLinkedin size={18} />
-                              </a>
-                            )}
-                            {isRealSocialLink(spotlight.socialMedia.facebook) && (
-                              <a href={spotlight.socialMedia.facebook} target="_blank" rel="noopener noreferrer" className="text-brand-brown/50 hover:text-brand-chili transition-colors">
-                                <BsFacebook size={18} />
-                              </a>
-                            )}
-                            {isRealSocialLink(spotlight.socialMedia.email) && (
-                              <a href={`mailto:${spotlight.socialMedia.email}`} className="text-brand-brown/50 hover:text-brand-chili transition-colors">
-                                <MdMarkEmailUnread size={20} />
-                              </a>
-                            )}
-                          </div>
-
-                          <Link
-                            href={`/leadership/${spotlight.id}`}
-                            className="notch-sm inline-flex items-center gap-2 bg-brand-chili hover:bg-brand-brown text-white text-xs font-semibold uppercase tracking-wide py-2.5 px-5 transition-colors"
-                          >
-                            View Full Profile
-                            <FiArrowRight />
-                          </Link>
-                        </div>
-                      </div>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-
-                {currentTeam.length > 1 && (
-                  <div className="flex gap-3 mt-6 overflow-x-auto pb-2">
-                    {currentTeam.map((person) => (
-                      <button
-                        key={person.id}
-                        onClick={() => setActiveLeaderId(person.id)}
-                        className={`flex-shrink-0 w-20 sm:w-24 group ${person.id === spotlight.id ? "" : "opacity-60 hover:opacity-100"} transition-opacity`}
-                      >
-                        <div
-                          className={`notch-sm p-0.5 w-20 h-20 sm:w-24 sm:h-24 transition-colors ${
-                            person.id === spotlight.id ? "bg-brand-chili" : "bg-transparent"
-                          }`}
-                        >
-                          <div className="notch-sm-inner relative w-full h-full overflow-hidden">
-                            <Image src={person.image} alt={person.name} fill sizes="96px" className="object-cover" />
-                          </div>
-                        </div>
-                        <p className="text-[11px] font-semibold text-brand-brown/70 mt-2 text-center leading-tight line-clamp-2">
-                          {person.name}
-                        </p>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </>
-            ) : (
-              <div className="notch-lg bg-brand-cream text-center py-16">
-                <p className="text-sm text-brand-brown/60">Leadership information coming soon.</p>
-              </div>
-            )}
-          </div>
+        <div className="text-center mb-14">
+          <h2 className="text-xl sm:text-2xl font-bold uppercase text-brand-brown mb-6 border-b-2 border-brand-chili inline-block pb-2">
+            {activeDept.name}
+          </h2>
+          <p className="text-sm text-brand-brown/70 max-w-2xl mx-auto leading-relaxed">{activeDept.description}</p>
         </div>
+
+        {currentTeam.length > 0 ? (
+          <div className="flex flex-wrap justify-center gap-x-12 gap-y-14">
+            {currentTeam.map((member) => (
+              <MemberCard key={member.id} member={member} />
+            ))}
+          </div>
+        ) : (
+          <div className="notch-lg bg-brand-cream text-center py-16">
+            <p className="text-sm text-brand-brown/60">Leadership information coming soon.</p>
+          </div>
+        )}
       </div>
     </div>
   );
