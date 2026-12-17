@@ -3,8 +3,14 @@
 import { motion } from "framer-motion";
 import PhotoPageHero from "@/components/layout/PhotoPageHero";
 import { FaUsers, FaLightbulb, FaHandshake, FaStar, FaBolt, FaMedal, FaTree } from "react-icons/fa";
+import { FiArrowRight } from "react-icons/fi";
+import { chapterInterestForm } from "@/lib/chapterInterest";
 
 const expressInterestHref = "mailto:startachapter@wearebyen.org";
+// While the interest form is open, the main call to action goes to the form; otherwise to email.
+const primaryCta = chapterInterestForm.isOpen
+  ? { href: chapterInterestForm.url, label: `Apply: ${chapterInterestForm.season} Chapter Interest Form`, external: true }
+  : { href: expressInterestHref, label: "Express Interest in Starting a Chapter", external: false };
 
 const whatByenCouldBecome = [
   { icon: <FaUsers />, text: "A gathering place for ambitious and community-minded students" },
@@ -73,12 +79,21 @@ export default function StartChapter() {
               Starting a BYEN chapter gives students the opportunity to create a space where young Black leaders
               can connect, collaborate, serve, and shape the culture of their campus.
             </p>
-            <a
-              href={expressInterestHref}
-              className="notch-md inline-flex items-center gap-2 bg-brand-chili hover:bg-brand-brown text-white font-semibold uppercase tracking-wide text-xs py-3 px-6 transition-colors duration-200"
-            >
-              Express Interest in Starting a Chapter
-            </a>
+            {chapterInterestForm.isOpen && (
+              <span className="notch-sm inline-block bg-brand-lime text-brand-brown text-xs font-bold uppercase tracking-widest px-3 py-1 mb-3">
+                {chapterInterestForm.season} interest form now open
+              </span>
+            )}
+            <div>
+              <a
+                href={primaryCta.href}
+                {...(primaryCta.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="notch-md inline-flex items-center gap-2 bg-brand-chili hover:bg-brand-brown text-white font-semibold uppercase tracking-wide text-xs py-3 px-6 transition-colors duration-200"
+              >
+                {primaryCta.label}
+                <FiArrowRight />
+              </a>
+            </div>
           </div>
 
           <div className="notch-lg bg-brand-cream p-6 sm:p-8">
@@ -184,6 +199,18 @@ export default function StartChapter() {
               of why BYEN belongs on your campus. Submitting an interest form lets you introduce your campus, your
               prospective founding team, and your vision for a potential BYEN chapter.
             </p>
+
+            {chapterInterestForm.isOpen && (
+              <a
+                href={chapterInterestForm.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="notch-md inline-flex items-center gap-2 bg-brand-chili hover:bg-brand-brown text-white font-semibold uppercase tracking-wide text-xs py-3 px-6 mb-6 transition-colors duration-200"
+              >
+                Submit the {chapterInterestForm.season} Interest Form
+                <FiArrowRight />
+              </a>
+            )}
 
             <div className="notch-lg bg-brand-brown text-white p-6">
               <p className="text-sm mb-3">Questions about bringing BYEN to your campus?</p>
