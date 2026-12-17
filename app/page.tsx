@@ -6,10 +6,12 @@ import Stats from "@/components/sections/Stats";
 import Offers from "@/components/sections/Offers";
 import Latest from "@/components/sections/Latest";
 import ContactUs from "@/components/sections/ContactUs";
+import ChapterInterestPopup from "@/components/layout/ChapterInterestPopup";
 
 export default function LandingPage() {
   return (
     <>
+      <ChapterInterestPopup />
       <Home />
       <About />
       <Supporters />
