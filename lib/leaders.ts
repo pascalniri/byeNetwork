@@ -34,11 +34,11 @@ const leaders: Leader[] = [
     id: "shane-roach",
     image: "/shane-roach.jpg",
     name: "Shane Roach",
-    title: "Executive Deputy Director",
+    title: "Deputy Executive Director",
     status: "director",
     department: "Executive Leadership",
     longBio:
-      "Shane Roach is a Junior at Georgia State University majoring in Finance. As Executive Deputy Director, he supports BYEN's executive leadership and organizational strategy, drawing on his experience in corporate finance, athletics leadership, and entrepreneurship.",
+      "Shane Roach is a Junior at Georgia State University majoring in Finance. As Deputy Executive Director, he supports BYEN's executive leadership and organizational strategy, drawing on his experience in corporate finance, athletics leadership, and entrepreneurship.",
     empowermentQuote:
       "Empowering Black youth to me is working toward a greater cause than just yourself. It means pushing yourself in every facet of life and looking to your left and right and pushing those around you as well. I want to give the youth hope for their future, and cultivate an environment that promotes the discomfort necessary for growth. It is my biggest hope that the Black youth can begin to lean on each other to take hold of their futures. I want to be a part of this culture shift for my community. It starts with us. It starts now.",
     achievements: [
@@ -56,6 +56,33 @@ const leaders: Leader[] = [
       email: "shane@wearebyen.org",
     },
     gallery: ["/shane-roach.jpg"],
+  },
+  {
+    id: "suryah-mathurin",
+    image: "/IMG_3554 - suryah.jpg",
+    name: "Suryah Mathurin",
+    title: "National Director of Programming",
+    status: "director",
+    department: "Programming & Events",
+    longBio:
+      "Suryah Mathurin is a Sophomore at Spelman College majoring in Economics with a minor in Management and Organization. As National Director of Programming, she leads BYEN's programming and events, drawing on her experience founding community-centered mentorship and entrepreneurial initiatives.",
+    empowermentQuote:
+      "To me, empowering Black youth is the driving force towards the uplift of the Black community. Our Black youth are the new voices paving the way for what our future can look like as a community. By empowering Black youth, we are actively shaping what opportunity and representation for Black individuals nationwide can be.",
+    achievements: [
+      "Founder of \"Our Journey Upwards,\" a mentorship program providing minority girls a safe space within predominantly white environments during their middle school years, centered on self-worth and community",
+      "Collegiate Advisor for Suite Dreams, a nonprofit providing comfortable living spaces to those in need through donated bedroom furnishings",
+      "Founder and CEO of a successful cosmetology business",
+      "Membership Chair of the Spelman Society of Cosmetics",
+    ],
+    education: "Spelman College, Sophomore, Economics with a minor in Management and Organization",
+    socialMedia: {
+      ig: "https://www.instagram.com/svryah/",
+      x: "N/A",
+      linkedIn: "https://www.linkedin.com/in/suryah-mathurin-8b85b1383",
+      facebook: "N/A",
+      email: "suryah@wearebyen.org",
+    },
+    gallery: ["/IMG_3554 - suryah.jpg"],
   },
   {
     id: "jibri-wright",
@@ -115,41 +142,14 @@ const leaders: Leader[] = [
     ],
   },
   {
-    id: "jordan-fischer",
-    image: "/Jordan Fischer Headshot - Jordan Fischer.jpg",
-    name: "Jordan Fischer",
-    title: "Director of Policy and Civic Engagement",
-    status: "director",
-    department: "Policy & Advocacy",
-    longBio:
-      "Jordan Fischer is a Sophomore at Spelman College majoring in Political Science. As Director of Policy and Civic Engagement, she brings a wealth of experience in policy formulation and advocacy.",
-    empowermentQuote:
-      "Empowering Black youth means equipping them with the knowledge, resources, and platforms to advocate for themselves and shape the future they want to see. It means recognizing that talent and ambition exist in every community, but opportunity is not always distributed equally. True empowerment is about removing barriers, expanding access, and ensuring Black youth are not only prepared to enter spaces of leadership but are also confident enough to redefine those spaces.",
-    achievements: [
-      "Built the Foundations of BYEN's Policy & Advocacy Department as National Policy Director",
-      "Founder & Executive Director of Plays2Empower",
-      "Selected as a Morgan Stanley HBCU Scholar at Spelman College",
-      "Received the NAACP National Playwriting Award",
-    ],
-    education: "Spelman College, Sophomore, Political Science",
-    socialMedia: {
-      ig: "https://instagram.com/jordannfischer",
-      x: "N/A",
-      linkedIn: "https://linkedin.com/in/jordanbfischer",
-      facebook: "N/A",
-      email: "jordan@wearebyen.org",
-    },
-    gallery: ["/Jordan Fischer Headshot - Jordan Fischer.jpg"],
-  },
-  {
     id: "alex-chambers",
     image: "/IMG_4356 - Alex Chambers.jpeg",
     name: "Alex Chambers",
-    title: "National Creative Director",
+    title: "Director of Marketing",
     status: "director",
     department: "Marketing & Branding",
     longBio:
-      "Alex Chambers is a Sophomore at Morehouse College majoring in Business Admin. As National Creative Director, he drives visual strategy and brand communication.",
+      "Alex Chambers is a Sophomore at Morehouse College majoring in Business Admin. As Director of Marketing, he leads BYEN's marketing, visual strategy, and brand communication.",
     empowermentQuote:
       "It means giving space for others to learn for themselves. A lot of the time we listen to other generations on what we should do, like they have all the answers. However providing the information in which black youth can use at the disposal to create their own story within whatever career they choose, allows them to have total control and confidence in themselves because they're the ones actively bringing their dreams to life.",
     achievements: [
@@ -172,6 +172,33 @@ const leaders: Leader[] = [
       "/IMG_4356 - Alex Chambers.jpeg",
       "/IMG_2875 - Alex Chambers.jpeg",
     ],
+  },
+  {
+    id: "daniel-davis",
+    image: "/daniel-davis.jpg",
+    name: "Daniel Davis",
+    title: "Creative Director",
+    status: "director",
+    department: "Marketing & Branding",
+    longBio:
+      "Daniel Davis is a Sophomore at Morehouse College majoring in Sociology. As Creative Director, he shapes BYEN's visual storytelling through photography and film, drawing on his experience running his own photography and videography brand.",
+    empowermentQuote:
+      "Empowering Black youth means creating spaces where young Black individuals feel seen, heard, supported, and capable of achieving their fullest potential. It means providing access to resources, mentorship, education, and opportunities that allow them to overcome systemic barriers and recognize their own abilities. As a filmmaker and creative, I believe empowerment also comes through representation and storytelling. Giving Black youth the opportunity to express themselves, share their experiences, and see people who look like them succeeding can inspire them to pursue their own aspirations without limitations.",
+    achievements: [
+      "First-generation college student at Morehouse College",
+      "Founder of his own photography and videography brand",
+      "Secured an international creative collaboration",
+      "Gives back through photography workshops for younger students, volunteer initiatives, and visual storytelling",
+    ],
+    education: "Morehouse College, Sophomore, Sociology",
+    socialMedia: {
+      ig: "https://www.instagram.com/imdan13l/",
+      x: "N/A",
+      linkedIn: "https://www.linkedin.com/in/daniel-davis-ii-965735324/",
+      facebook: "https://www.facebook.com/imdan13l",
+      email: "docdbydani@gmail.com",
+    },
+    gallery: ["/daniel-davis.jpg"],
   },
   {
     id: "ivan-walker",
@@ -239,33 +266,6 @@ const leaders: Leader[] = [
       "/IMG_0005 - Tyler Gunter.jpeg",
       "/IMG_7377 - Tyler Gunter.jpeg",
     ],
-  },
-  {
-    id: "suryah-mathurin",
-    image: "/IMG_3554 - suryah.jpg",
-    name: "Suryah Mathurin",
-    title: "National Director of Programming",
-    status: "director",
-    department: "Programming & Events",
-    longBio:
-      "Suryah Mathurin is a Sophomore at Spelman College majoring in Economics with a minor in Management and Organization. As National Director of Programming, she leads BYEN's programming and events, drawing on her experience founding community-centered mentorship and entrepreneurial initiatives.",
-    empowermentQuote:
-      "To me, empowering Black youth is the driving force towards the uplift of the Black community. Our Black youth are the new voices paving the way for what our future can look like as a community. By empowering Black youth, we are actively shaping what opportunity and representation for Black individuals nationwide can be.",
-    achievements: [
-      "Founder of \"Our Journey Upwards,\" a mentorship program providing minority girls a safe space within predominantly white environments during their middle school years, centered on self-worth and community",
-      "Collegiate Advisor for Suite Dreams, a nonprofit providing comfortable living spaces to those in need through donated bedroom furnishings",
-      "Founder and CEO of a successful cosmetology business",
-      "Membership Chair of the Spelman Society of Cosmetics",
-    ],
-    education: "Spelman College, Sophomore, Economics with a minor in Management and Organization",
-    socialMedia: {
-      ig: "https://www.instagram.com/svryah/",
-      x: "N/A",
-      linkedIn: "https://www.linkedin.com/in/suryah-mathurin-8b85b1383",
-      facebook: "N/A",
-      email: "suryah@wearebyen.org",
-    },
-    gallery: ["/IMG_3554 - suryah.jpg"],
   },
   {
     id: "jasmin-prothro",
