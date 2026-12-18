@@ -191,6 +191,7 @@ const leaders: Leader[] = [
       "Gives back through photography workshops for younger students, volunteer initiatives, and visual storytelling",
     ],
     education: "Morehouse College, Sophomore, Sociology",
+    cardImage: "/daniel-davis-headshot.jpg",
     socialMedia: {
       ig: "https://www.instagram.com/imdan13l/",
       x: "N/A",
